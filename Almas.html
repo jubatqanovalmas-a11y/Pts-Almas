@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="kaa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baǵdarlamalıq támiynattıń sapası — Platforma</title>
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #0284c7;
+            --success: #16a34a;
+            --warning: #eab308;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --border: #cbd5e1;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            display: flex;
+        }
+
+        /* Navigatsiya Paneli (Sidebar) */
+        nav {
+            width: 360px;
+            background-color: var(--primary);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            overflow-y: auto;
+            padding: 25px 15px;
+            color: white;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+
+        nav h2 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            color: #38bdf8;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-bottom: 6px;
+        }
+
+        nav ul li a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 13px;
+            display: block;
+            padding: 12px 10px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+            line-height: 1.4;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            background-color: var(--secondary);
+            color: white;
+            padding-left: 15px;
+        }
+
+        /* Baslı Kontent */
+        main {
+            margin-left: 360px;
+            padding: 50px;
+            width: calc(100% - 360px);
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3a8a, #0284c7);
+            padding: 45px;
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 28px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        header p {
+            color: #e0f2fe;
+            font-size: 18px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        /* Temalar Blokları */
+        .topic-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .topic-card h2 {
+            color: #1e3a8a;
+            margin-bottom: 20px;
+            font-size: 24px;
+            border-bottom: 2px solid #f0fdfa;
+            padding-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .topic-card h3 {
+            color: var(--secondary);
+            margin: 25px 0 12px 0;
+            font-size: 18px;
+            border-left: 4px solid var(--secondary);
+            padding-left: 10px;
+        }
+
+        .topic-card p {
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #334155;
+            text-align: justify;
+            font-size: 15px;
+        }
+
+        .topic-card ul, .topic-card ol {
+            margin-left: 25px;
+            margin-bottom: 20px;
+            color: #334155;
+        }
+
+        .topic-card ul li, .topic-card ol li {
+            margin-bottom: 8px;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+
+        /* Úlgi Blokları */
+        .example-box {
+            background-color: #f8fafc;
+            border-left: 5px solid var(--success);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .example-box h4 {
+            color: var(--success);
+            margin-bottom: 8px;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Sxema / Diagramma Blokları */
+        .visual-chart {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .chart-box {
+            display: inline-block;
+            background: #1e3a8a;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            margin: 10px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .arrow {
+            font-size: 22px;
+            color: #64748b;
+            margin: 5px;
+        }
+
+        /* Kod Blokları */
+        pre {
+            background: #0f172a;
+            color: #38bdf8;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Fira Code', Consolas, Monaco, monospace;
+            font-size: 14px;
+            margin: 15px 0;
+            border: 1px solid #1e293b;
+        }
+
+        /* Keste Dizayni */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            font-size: 14px;
+        }
+        
+        table, th, td {
+            border: 1px solid var(--border);
+        }
+        
+        th {
+            background-color: #e2e8f0;
+            color: var(--primary);
+            font-weight: 600;
+            padding: 14px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            line-height: 1.6;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>Temalar Dizimi</h2>
+        <ul>
+            <li><a href="#m1">1. SQA usılları. Ónim hám proces sapası</a></li>
+            <li><a href="#m2">2. Sapanı qadaǵalaw (QC) basqıshları</a></li>
+            <li><a href="#m3">3. BT effektivligi hám isenimliligi</a></li>
+            <li><a href="#m4">4. Sapaǵa tásir etiwshi faktorlar</a></li>
+            <li><a href="#m5">5. Sapanı muǵdarlıq bahalaw Usılları</a></li>
+            <li><a href="#m6">6. BT ushın sapa kriteriyaları</a></li>
+            <li><a href="#m7">7. Islep shıǵarıw standartları</a></li>
+            <li><a href="#m8">8. BTdı sertifikatlashtırıw Tizimi</a></li>
+            <li><a href="#m9">9. Sapanı ulıwma basqarıw (TQM)</a></li>
+            <li><a href="#m10">10. Proces sapasın tastıyıqlaw (QA)</a></li>
+            <li><a href="#m11">11. Texnikalıq sapa basqarıwı</a></li>
+            <li><a href="#m12">12. Proceslerdi basqarıw modelleri</a></li>
+            <li><a href="#m13">13. Qara qutı hám Aq qutı testlew</a></li>
+            <li><a href="#m14">14. Verifikaciya, Validaciya hám Reje</a></li>
+            <li><a href="#m15">15. Sertifikatlashtırıwdıń huquqıy tiykarları</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <header>
+            <h1>Baǵdarlamalıq támiynattıń sapası</h1>
+            <p>Jubatxanov Almas 2-DI 23</p>
+        </header>
+
+        <section id="m1" class="topic-card">
+            <h2>1. Baǵdarlamalıq támiynat sapasın támiyinlew usılları. Ónim hám proces sapası</h2>
+            <p><strong>Software Quality Assurance (SQA)</strong> — bul baǵdarlamalıq támiynattı (BT) islep shıǵarıwda qollanılatuǵın barlıq injenerlik proceslerdi, metodologiyalardı hám standartlardı sistemalı túrde monitoring qılıw procesi bolıp tabıladı. SQA baslı mánisinen proaktiv ("preventative" - qátelerdiń aldın alıwshı) xarakterge iye.</p>
+            
+            <h3>Ónim Sapası (Product Quality)</h3>
+            <p>Paydalanıwshıǵa jetkerip berilgen tayar baǵdarlamanıń texnikalıq qasiyetlerin bildiredi. Banta baǵdarlamanıń xatosız islewi, kiberqáwipsizligi, interfeys qolaylıǵı (UI/UX) hám tezligi kiredi. Ónim sapası tuwradan-tuwra testlew (Software Testing) arqalı ólchenedi.</p>
+            
+            <h3>Proces Sapası (Process Quality)</h3>
+            <p>Baǵdarlamanı jaratıwda qollanılǵan islep shıǵarıw metodologiyasının (mısalı, Scrum yaki Kanban) mukammalligidir. Kod jazıw standartları, kodtı tekseriw (Code Review), avtomatlastırılǵan CI/CD (Continuous Integration/Continuous Deployment) sistemaları proces sapasın belgileydi. SQA filosofiyası: <em>"Eger islep shıǵarıw procesi sapatlı bolsa, tayar ónim de mútajliklerge sáykes sapatlı bolıp shıǵadı."</em></p>
+
+            <div class="visual-chart">
+                <div class="chart-box">Sapatlı Proces (Agile, Code Review, CI/CD)</div>
+                <div class="arrow">&darr; nátiyjede kelip shıǵadı</div>
+                <div class="chart-box" style="background:var(--success)">Sapatlı Ónim (Qátesiz, Tez, Qáwipsiz)</div>
+            </div>
+
+            <div class="example-box">
+                <h4>Ámeliy Úlgi:</h4>
+                <p><strong>Problema:</strong> Bank proektinde hár saparı jańa funksiya qosılǵanda, eski sistemalar buzılıwı baqlanıp atır.<br>
+                <strong>Proceslik sheshim:</strong> QA jamoası kodtı tiykargı serverge qosıwdan (Merge) aldın avtomatikalıq unit-testlerdiń mútaj islewin (GitHub Actions járdeminde) májburiy etip qoyadı. Bul proces sapasın asırıw arqalı ónim sapasın qorǵawǵa mısal boladı.</p>
+            </div>
+        </section>
+
+        <section id="m2" class="topic-card">
+            <h2>2. Baǵdarlamalıq támiynat sapasın qadaǵalaw basqıshları</h2>
+            <p><strong>Quality Control (QC)</strong> — bul tayar bolǵan ónim sapasın bahalawǵa hám qátelerdi tabıwǵa qaratılǵan reaktiv proces. Sapanı qadaǵalaw (QC) basqıshları tómendegilerden iborat:</p>
+            <ol>
+                <li><strong>Talaplardı analizlew (Requirements Analysis):</strong> Proektke qoyılǵan barlıq texnikalıq tapsırmalar (SRS) tekseriledi hám test mezonları anıqlanadı.</li>
+                <li><strong>Testti jobalastırıw (Test Planning):</strong> Test strategiyası, resurslar, asboblar hám waqıt jadvalları belgilenedi.</li>
+                <li><strong>Test Ssenariylerin jaratıw (Test Design):</strong> Test-keysler (addımlar, kiris maǵlıwmatları hám kutilayotgan nátiyjeler) qatań jazıp shıǵıladı.</li>
+                <li><strong>Test Ortalıǵın sazlaw (Test Environment Setup):</strong> Baǵdarlama tekseriletuǵın test serverleri, maǵlıwmatlar bazası hám qurılmalar tayarlanadı.</li>
+                <li><strong>Ondırıw hám Qátelerdi dizimge alıw (Execution & Bug Tracking):</strong> Test-keysler iske túsiriledi, tabılǵan qáteler Jira, Bugzilla sıyaqlı sistemalarǵa engiziledi.</li>
+                <li><strong>Testti juwmaklaw (Test Closure):</strong> Sapa hisobotları tayarlanıp, baǵdarlamanı "Production" ortalıǵına shıǵarıwǵa rásmiy ruxsat beriledi.</li>
+            </ol>
+        </section>
+
+        <section id="m3" class="topic-card">
+            <h2>3. Baǵdarlamalıq támiynat effektivligi va ishonchliligi</h2>
+            <p>Bul eki túsinik baǵdarlamanıń funksional bolmaǵan (Non-functional) talaplarına tiyisli bolıp, eń áhmiyetli sapa ko'rsatkichleri qatarına kiredi.</p>
+            
+            <h3>Isenimliligi (Reliability)</h3>
+            <p>Baǵdarlamanıń belgili bir waqıt aralıǵında hám kórsetilgen júkleme (Load) sharayatında úziliksiz, nosozliklarsız islew qábiliyeti. Ol asusan <strong>MTBF (Mean Time Between Failures)</strong> — eki krizis (qúlaw) arasındaǵı ortasha waqıt ko'rsatkichi penen ólchenedi.</p>
+
+            <h3>Effektivligi (Efficiency)</h3>
+            <p>Baǵdarlamanıń óz wazıypaların orınlaw paytında kompyuter resurslarınan qanshelli únemli paydalana alıw dárejesi. Banta tiykargı resurslar: Markaziy protsessor (CPU), Tezkor xotira (RAM), Tarmoq trafigi hám Disk xotirasi.</p>
+
+            <table>
+                <tr>
+                    <th>Ko'rsatkich</th>
+                    <th>Ideal Jaǵday</th>
+                    <th>Krizisli Jaǵday</th>
+                </tr>
+                <tr>
+                    <td><strong>Isenimlilik</strong></td>
+                    <td>Sistema 90 kún davomida 99.99% uptime menen úziliksiz isledi.</td>
+                    <td>Saytqa bir wada 500 adam kirse, server qulap atır.</td>
+                </tr>
+                <tr>
+                    <td><strong>Effektivlik</strong></td>
+                    <td>Algoritm 1 million maǵlıwmatty atıǵı 0.1 sekundta hám 20MB RAM band etip saraladı.</td>
+                    <td>Ádiy qıdırıw funksiyası mobil telefon batareyasın 10 minut ta tgentip qoyatır.</td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="m4" class="topic-card">
+            <h2>4. Baǵdarlamalıq támiynat sapaǵa tásir etiwshi faktorlar. Sifat ko'rsatkichlari va qiymatlari</h2>
+            <p>Dastur sapaǵa tásir etiwshi faktorlardı klassifikaciyalawda <strong>McCall modeli</strong> qollanıladı. Bul model sapanı 3 úlken blokqa bólip tushindirwshi ulǵı esaplanadı:</p>
+            <ul>
+                <li><strong>Product Operation (Ónimnen foydalanish):</strong> Durıslıq (Correctness), isenimlilik (Reliability), effektivlik (Efficiency), qáwipsizlik (Integrity) hám qolaylıq (Usability).</li>
+                <li><strong>Product Revision (Ózgertiw kiritiw):</strong> Moslanıwshańlıq (Maintainability), sinovchanlik (Testability) hám moslashuvchanlik (Flexibility). Yaǵnıy kodqa jańa ózgeris kiritiw qanshelli ańsat.</li>
+                <li><strong>Product Transition (Kóshiriw):</strong> Portativlik (Portability - hár qıylı OS'ta isley alıwı), qayta ishlata olinishi (Reusability).</li>
+            </ul>
+        </section>
+
+        <section id="m5" class="topic-card">
+            <h2>5. Baǵdarlamalıq támiynat sapanı muǵdarlıq bahalaw usılları</h2>
+            <p>Sapanı sóz benen emes, al matematikalıq formulalar hám metrikalar járdeminde cifrlastırıp bahalaw procesi.</p>
+            
+            <h3>Siklomatikalıq murakkablik (Cyclomatic Complexity)</h3>
+            <p>Tomas McCabe tárepinen islep shıǵılǵan metrika bolıp, kodtıń logikalıq murakkablıǵın ólcheydi. Kod ishinde `if`, `else`, `switch`, `for`, `while` operatorları qanshelli kóp bolsa, siklomatikalıq murakkablik shanshelli joqarı boladı. Standart boyınsha bir funkciya ushın bul ko'rsatkich 10 dan aspawı tiyis.</p>
+
+            <h3>Defekt Zichligi (Defect Density)</h3>
+            <p>Dasturning ulıwma kólemine sáykes tabılǵan qáteler qatnasın kórsetedi:</p>
+            <pre>Defekt Zichligi = Tabılǵan Qáteler Soni / KLOC (Ming qator kod)</pre>
+
+            <div class="example-box">
+                <h4>Matematikalıq Esaplaw Úlgisi:</h4>
+                <p>Úlken proektniń ulıwma kod qatorları sonı 40 000 qatordan iborat (yaǵnıy 40 KLOC). Testlew barısında jami 120 ta qáte (bug) anıqlandı. <br>
+                <strong>Esaplama:</strong> Defekt zichligi = 120 / 40 = 3. Demek, baǵdarlamanıń hár 1000 qator kodına 3 ta qáte tuwra kelmekte. Bul xalqara QA standartları boyınsha "Yaxshi" dáreje esaplanadı.</p>
+            </div>
+        </section>
+
+        <section id="m6" class="topic-card">
+            <h2>6. Baǵdarlamalıq támiynat ushın sapa kriteriyaları (ISO/IEC 25010)</h2>
+            <p>Xalqara SQuaRE baǵdarlaması tiykarındaǵı <strong>ISO/IEC 25010</strong> standartı baǵdarlama sapasın 8 tiykargı sapa modeline bólip beredi:</p>
+            <ol>
+                <li><strong>Funksional sáykeslik (Functional Suitability):</strong> Baǵdarlama barlıq kórsetilgen wazıypalardı tolıq orınlay alıwı.</li>
+                <li><strong>Tezkorlik samaradorligi (Performance Efficiency):</strong> Waqıt reaksiyası hám resurs muvofiqligi.</li>
+                <li><strong>Mos keluvchanlik (Compatibility):</strong> Baska programmalar menen maǵlıwmat almasa alıwı (Interoperability).</li>
+                <li><strong>Foydalanish qolaylıǵı (Usability):</strong> Interfeystiń ádiy hám estetikalıq jaqtan qolaylıǵı.</li>
+                <li><strong>Isenimlilik (Reliability):</strong> Qátelerden keyin sistemanıń ózin qayta tikley alıwı (Fault tolerance).</li>
+                <li><strong>Qáwipsizlik (Security):</strong> Maǵlıwmatlar jasırınlıǵı (Confidentiality) hám kiberqorǵaw.</li>
+                <li><strong>Xizmat ko'rsatish qolaylıǵı (Maintainability):</strong> Kodtıń tushunarlılıǵı hám tahlil etiliwi (Analysability).</li>
+                <li><strong>Portativlik (Portability):</strong> Bir apparatlıq ortalıqtan ekinshisine ańsat kóshirilishi.</li>
+            </ol>
+        </section>
+
+        <section id="m7" class="topic-card">
+            <h2>7. Baǵdarlamalıq támiynatni ishlab chiqish standartlari. Sifatni ta’minlash standartlari turlari</h2>
+            <p>BT injeneriyasında standartlar qaǵıydalar jiyındısı bolıp, proektlerdi qatań rejelestiriwge járdem beredi:</p>
+            <ul>
+                <li><strong>ISO/IEC 12207:</strong> Dasturiy támiynattıń hayotiy sikli procesleri (Software Life Cycle Processes). Proektti baslaw, kodlaw, testlew hám qollap-quwatlawdı tártipke saladı.</li>
+                <li><strong>IEEE 730:</strong> SQA jobalarını shólkemlestiriw standartı.</li>
+                <li><strong>ISO 9001:</strong> Ulıwma biznes hám IT kompaniyalarda sapanı basqarıw sistemasın (QMS) sertifikatlaw standartı.</li>
+            </ul>
+        </section>
+
+        <section id="m8" class="topic-card">
+            <h2>8. Baǵdarlamalıq támiynatni sertifikatlashtırıw tizimi</h2>
+            <p>Sertifikatlashtırıw — bul baǵdarlamanıń nızzamlıq húccetlerge, texnikalıq reglamentlerge hám kiberqáwipsizlik standartlarına sáykesligin rásmiy ǵárezsiz shólkemler (Certification Bodies) tárepinen tastıyıqlaw procesi bolıp tabıladı. Bul qarıydarlarda baǵdagramaǵa bolǵan isenimdi arttıradı.</p>
+        </section>
+
+        <section id="m9" class="topic-card">
+            <h2>9. Baǵdarlamalıq támiynat sifatini boshqarish kontseptsiyasi. Sapanı ulıwma basqarıw (TQM)</h2>
+            <p><strong>Total Quality Management (TQM)</strong> falsafası sapa ushın tek ǵana testlew bólimi (QA Department) emes, bálki kompaniyadagı eń joqarı baslıqtan baslap ádiy dasturchigacha hámme birdey juwapker degen ideyaǵa tayanadı. TQM prinsipleri:</p>
+            <ul>
+                <li>Mijoz talapların hámme nárseten joqarı qoyıw.</li>
+                <li><strong>Kaizen:</strong> Islep shıǵarıw procesin hár kúni kishi qadamlar menen úziliksiz jaqsılap barıw.</li>
+                <li>Qátelerdi orınlanıp atırǵan jumıs barısında (Inline) anıqlaw hám sapasız kodtı dárriw bloklaw.</li>
+            </ul>
+        </section>
+
+        <section id="m10" class="topic-card">
+            <h2>10. Ishlab chiqarish jarayonining sifatini boshqarish. Proces sapasın tastıyıqlaw (QA)</h2>
+            <p>Kompaniyanıń islep shıǵarıw proceslerin bahalaw hám unı jaqsılaw ushın dúnyada <strong>CMMI (Capability Maturity Model Integration)</strong> modeli qollanıladı. Bul model kompaniyalardı 5 dárejege bólip beredi:</p>
+            <ol>
+                <li><strong>Level 1 (Initial):</strong> Procesler tartibsiz, proekt tabısı tek ǵana "qahramon" dasturchılardıń kúnine baylanıslı.</li>
+                <li><strong>Level 2 (Managed):</strong> Proekt dárejesinde basqarıw bar, rejelestiriw orınlanadı.</li>
+                <li><strong>Level 3 (Defined):</strong> Pútkil kompaniya boyınsha birden-bir islep shıǵarıw standartları rásmiylestirilgen.</li>
+                <li><strong>Level 4 (Quantitatively Managed):</strong> Sapa kórsetkichleri kórsetilgen metrikalar menen basqarılady.</li>
+                <li><strong>Level 5 (Optimizing):</strong> Kompaniya jańa texnologiyalardı joriy etip, óz proceslerin úziliksiz avtomatlastıradı.</li>
+            </ol>
+        </section>
+
+        <section id="m11" class="topic-card">
+            <h2>11. Baǵdarlamalıq támiynatni texnik sifat boshqaruvi</h2>
+            <p>Texnikalıq sapa baǵdarlamanıń kodi menen tikkeley isleydi hám mınaday ámeliy asboblar arqalı basqarıladı:</p>
+            <ul>
+                <li><strong>Statik Kod Analizi (Static Code Analysis):</strong> Dastur baǵdarlamasın run (iske túsirbesten) qılmastan, unıń kodın mantiqiy qátelerge tekseriw (Mısalı: SonarQube asbobı).</li>
+                <li><strong>Kod Refaktoringi (Refactoring):</strong> Kodtıń sırtqı logikasın ózgertpew arqalı, unıń ishki strukturasın ádiy hám optimallashtırılǵan halatqa keltiriw.</li>
+            </ul>
+        </section>
+
+        <section id="m12" class="topic-card">
+            <h2>12. Baǵdarlamalıq támiynatni ishlab chiqish jarayonini boshqarish. Proceslerdi basqarıw modelleri</h2>
+            <p>Baǵdarlamanı jaratıwdıń hayotiy siklin (SDLC) basqarıwda mınaday eki fundamental yondasıw bar:</p>
+            <ul>
+                <li><strong>Waterfall (Sarqırama) modeli:</strong> Qatań ketma-ketlikke neǵizlengen model. Bir basqısh (mısalı, Talaplar jıynalısı) tolıq pitpey turıp, ekinshi basqıshqa (Kod jazıwǵa) ótiw múmkin emes. Moslashuvchanligi júdá tómen.</li>
+                <li><strong>Agile / Scrum modeli:</strong> Proektti 2 yaki 3 háptelik kishi bólimlerge (Sprintlerge) bólip, ónimdi klient penen birgelikte hám tez-tez ózgertip rawajlandırıw metodologiyası.</li>
+            </ul>
+        </section>
+
+        <section id="m13" class="topic-card">
+            <h2>13. Sinov uchun chegaraviy tahlil “Qora quti”. Oq qutini testlash</h2>
+            <p>Bul testlew teoriyasınıń eki eń úlken hám fundamental metodologiyası esaplanadı.</p>
+            
+            <h3>Qara qutı testlew (Black Box Testing)</h3>
+            <p>Tester baǵdarlamanıń ishki kodın yaki arxitekturasın bilmeydi. Tek sırtqı interfeys yaki API arqalı kris hám shıǵıs maǵlıwmatların salıstıradı. Banta <strong>Chegaraviy mánisler analizi (Boundary Value Analysis)</strong> keń qollanıladı.</p>
+
+            <h3>Aq qutı testlew (White Box Testing)</h3>
+            <p>Tester baǵdarlamanıń ishki kodın, algoritmlerin, shart operatorların (`if/else`) hám barlıq logikalıq jolları tolıq kóre aladı hám sol kodtıń qatarların tikkeley testleydi.</p>
+
+            <div class="example-box">
+                <h4>Ámeliy Úlgi (Chegaraviy analiz):</h4>
+                <p><strong>Shart:</strong> Saytqa dizimden ótiwde parol ulıwma uzınlıǵı kamida 8, ko'pi bilan 16 pálgeden iborat bolıwı kerek.<br>
+                <strong>Test noqatları:</strong> 7 (Qáte beriwi tiyis), 8 (Ótiwi tiyis), 9 (Ótiwi tiyis), 15 (Ótiwi tiyis), 16 (Ótiwi tiyis), 17 (Qáte beriwi tiyis). Dasturchılar kóbinese `>=` ornına `>` belgisin qoyıp qáteleskenligi sebepli, test dál sol chegaralarda ótkeriledi.</p>
+            </div>
+        </section>
+
+        <section id="m14" class="topic-card">
+            <h2>14. Testlarni rejalashtirish. Verifikacija, validacija hám test rejeleri</h2>
+            <ul>
+                <li><strong>Verifikaciya (Verification):</strong> "Ónimdi durıs proektlep atpızba?". Húccetlerdi, plandı, arxitekturani tekseriw procesi (Kod iske túsirilmeydi - Static testing).</li>
+                <li><strong>Validaciya (Validation):</strong> "Durıs ónimdi jasadıqpa?". Tayar baǵdarlamanı iske túsirip, unıń klient talaplarına sáykesligini tekseriw (Dynamic testing).</li>
+            </ul>
+
+            <div class="example-box">
+                <h4>Avtomatlastırılǵan Unit Test (JavaScript / Jest úlgisinde):</h4>
+                <p>Tómendegi kod qarıydar balansında jetkilikli pul bar ekenligini avtomatikalıq kórsetiwshi test esaplanadı:</p>
+                <pre>
+// Tekseriletuǵın tiykargı funkciya
+function pulJetkiliklime(balans, baha) {
+    return balans >= baha;
+}
+
+// Avtomatlastırılǵan test scenariysi
+function runSystemTest() {
+    const kutilgenNatiyje = true;
+    const realNatiyje = pulJetkiliklime(50000, 45000);
+    
+    if (realNatiyje === kutilgenNatiyje) {
+        console.log("TEST JÁSSILI ÓTTI: Avtomatikalıq sapa tastıyıqlandı.");
+    } else {
+        console.error("TESTTE QÁTE BAR: Funkciya durıs islemeyatır!");
+    }
+}
+runSystemTest();</pre>
+            </div>
+        </section>
+
+        <section id="m15" class="topic-card">
+            <h2>15. Sertifikatlashtirishning huquqiy va tartibining mazmuni</h2>
+            <p>Baǵdarlamalıq ónimdi sertifikatlaw xalqara hám mámleketlik nızzamlar menen qorǵaladı. Ásirese Intellektual mulk huquqı, kiberqáwipsizlik qonunları hám puqaralardıń jasırın maǵlıwmatların qorǵaw (mısalı, GDPR standartları) sertifikatlawdıń huquqıy tiykarı bolıp tabıladı.</p>
+            <p>Medicinalıq programmalar, áskeriy injeneriya hám avtopilot sistemaları sıyaqlı inson ómirine tikkeley tásir etiwshi tarawlarda baǵdarlamalar mámleketlik litsenziyalardan ótpew jaǵdayında olardı rásmiy satıw yaki tarqatıw qatań qadaǵan etiledi.</p>
+        </section>
+    </main>
+
+    <script>
+        // Aktiv menyu navigatsiyası skripti
+        const links = document.querySelectorAll('nav ul li a');
+        window.addEventListener('scroll', () => {
+            let fromTop = window.scrollY + 70;
+            links.forEach(link => {
+                let section = document.querySelector(link.hash);
+                if (section.offsetTop <= fromTop && section.offsetTop + section.offsetHeight > fromTop) {
+                    links.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
